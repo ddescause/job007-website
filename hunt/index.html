@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunt007 — Beta for headhunters: companies about to hire, candidates to place, roles to fill</title>
+  <meta name="description" content="Hunt007 is the AI agent for recruitment agencies. It finds the companies about to hire before the role reaches LinkedIn, places the candidates you shortlisted but did not place, and ranks the people worth meeting for a role. Free beta for ten agencies.">
+  <link rel="canonical" href="https://job007.ai/hunt/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Job007">
+  <meta property="og:url" content="https://job007.ai/hunt/">
+  <meta property="og:title" content="Hunt007 — the AI agent for headhunters. Free beta.">
+  <meta property="og:description" content="Companies about to hire, before LinkedIn. Candidates to place. Roles to fill. Built by the Job007 team; ten agencies in the beta.">
+  <meta property="og:image" content="https://job007.ai/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #0f172a; --navy-800: #1e293b; --navy-700: #334155;
+      --gold: #d4a853; --gold-500: #c8973f;
+      --ink: #e2e8f0; --muted: #94a3b8; --dim: #64748b; --faint: #475569;
+      --green: #22c55e; --blue: #3b82f6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--navy-900); color: var(--ink); overflow-x: hidden; line-height: 1.6; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Playfair Display', Georgia, serif; }
+    .gold { color: var(--gold); }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .gold-line { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(15,23,42,.82); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.05); }
+    nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: baseline; gap: 2px; font-weight: 700; font-size: 20px; }
+    .brand .display { color: #fff; }
+    .brand .mono { color: var(--gold); }
+    .brand small { font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 12px; color: var(--dim); margin-left: 10px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; font-weight: 600; letter-spacing: .01em; transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; cursor: pointer; border: 0; font-family: inherit; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-500)); color: var(--navy-900); padding: 12px 24px; font-size: 15px; box-shadow: 0 10px 30px rgba(212,168,83,.18); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(212,168,83,.28); }
+    .btn-sm { padding: 8px 18px; font-size: 13px; }
+    .btn-ghost { border: 1px solid var(--faint); color: #cbd5e1; padding: 12px 22px; font-size: 14px; }
+    .btn-ghost:hover { border-color: rgba(212,168,83,.5); color: #fff; }
+
+    header.hero { position: relative; padding: 160px 0 96px; overflow: hidden; background: linear-gradient(180deg, var(--navy-900), var(--navy-800) 50%, var(--navy-900)); }
+    .hero .glow { position: absolute; top: 50%; left: 50%; width: 800px; height: 800px; transform: translate(-50%,-50%); border-radius: 50%; background: rgba(212,168,83,.05); filter: blur(120px); }
+    .hero .grid { position: absolute; inset: 0; opacity: .03; background-image: linear-gradient(rgba(212,168,83,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(212,168,83,.3) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero .wrap { position: relative; z-index: 1; text-align: center; max-width: 900px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(212,168,83,.2); background: rgba(212,168,83,.05); margin-bottom: 32px; }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(40px, 7vw, 76px); line-height: 1; letter-spacing: -.02em; font-weight: 700; margin-bottom: 24px; }
+    h1 .sub { display: block; font-size: clamp(22px, 3.4vw, 36px); font-weight: 500; font-style: italic; color: #cbd5e1; margin-top: 14px; }
+    h1 .grad { background: linear-gradient(90deg, var(--gold), #fde68a, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); font-weight: 300; max-width: 720px; margin: 0 auto 36px; }
+    .lead b { color: rgba(212,168,83,.9); font-weight: 500; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 14px; }
+    .fine { font-size: 12px; color: var(--dim); }
+
+    section { padding: 88px 0; position: relative; }
+    section.alt { background: var(--navy-800); border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spacing: -.01em; margin: 12px 0 16px; }
+    .intro { color: var(--muted); max-width: 720px; font-size: 17px; margin-bottom: 44px; }
+    .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card { background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 28px; transition: transform .4s cubic-bezier(.16,1,.3,1), border-color .3s; }
+    .card:hover { transform: translateY(-6px); border-color: rgba(212,168,83,.3); }
+    .card .num { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-size: 13px; letter-spacing: .1em; margin-bottom: 14px; }
+    .card h3 { font-size: 22px; font-weight: 600; margin-bottom: 10px; color: #fff; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .card ul { margin: 14px 0 0 18px; color: #cbd5e1; font-size: 14px; }
+    .card li { margin: 6px 0; }
+    .card .ask { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.06); font-size: 13px; color: var(--dim); }
+    .card .ask b { color: var(--gold); font-weight: 500; }
+
+    .two { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: start; }
+    @media (max-width: 820px) { .two { grid-template-columns: 1fr; } .nav-links .hide-sm { display: none; } }
+    .list { list-style: none; }
+    .list li { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.05); color: #cbd5e1; font-size: 15px; }
+    .list li:last-child { border-bottom: 0; }
+    .list .k { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-size: 12px; letter-spacing: .08em; min-width: 92px; padding-top: 4px; text-transform: uppercase; }
+
+    form { background: rgba(255,255,255,.02); border: 1px solid rgba(212,168,83,.2); border-radius: 18px; padding: 32px; box-shadow: 0 0 40px rgba(212,168,83,.08); }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea { width: 100%; background: var(--navy-900); border: 1px solid var(--navy-700); border-radius: 10px; color: #fff; padding: 11px 14px; font-family: inherit; font-size: 15px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    textarea { min-height: 84px; resize: vertical; }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .checks label { display: flex; align-items: center; gap: 8px; color: #cbd5e1; font-size: 14px; margin: 0; }
+    .checks input { width: auto; accent-color: var(--gold); }
+    .row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .status { font-size: 14px; margin-top: 12px; min-height: 20px; }
+    .status.ok { color: var(--green); } .status.err { color: #fca5a5; }
+
+    details { border-bottom: 1px solid rgba(255,255,255,.06); padding: 18px 0; }
+    summary { cursor: pointer; font-weight: 500; color: #fff; font-size: 17px; list-style: none; display: flex; justify-content: space-between; }
+    summary::after { content: '+'; color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+    details[open] summary::after { content: '–'; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 15px; max-width: 760px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.05); padding: 48px 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 13px; color: var(--dim); }
+    footer a:hover { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/hunt/" class="brand"><span class="display">Hunt</span><span class="mono">007</span><small>by Job007</small></a>
+    <div class="nav-links">
+      <a href="#what" class="hide-sm">What it does</a>
+      <a href="#beta" class="hide-sm">The beta</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a href="/" class="hide-sm">Job007 for candidates</a>
+      <a href="#apply" class="btn btn-gold btn-sm">Apply for the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="glow"></div><div class="grid"></div>
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span><span class="eyebrow">Private beta · 10 agencies</span></div>
+    <h1>
+      <span style="color:#fff">Hunt</span><span class="mono gold">007</span>
+      <span class="sub">Your AI special agent for</span>
+      <span class="grad">the recruiting business</span>
+    </h1>
+    <p class="lead">It finds the companies about to hire <b>before the role reaches LinkedIn</b>, places the candidates you shortlisted and did not place, and ranks the people worth meeting for a role you won. You decide; it does the watching.</p>
+    <div class="cta-row">
+      <a href="#apply" class="btn btn-gold">Apply for the beta</a>
+      <a href="#what" class="btn btn-ghost">See the three parts</a>
+    </div>
+    <p class="fine">Free for three months. In return: your honest feedback, once a week.</p>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap">
+    <span class="eyebrow">Three parts, one board</span>
+    <h2>Hunt007 works the way an agency works</h2>
+    <p class="intro">Business development, placement and search, each with the evidence next to it. Every card shows its source, its date and why it is there, so you can check before you call.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="num">01 · COMPANIES</div>
+        <h3>Who will need a recruiter next</h3>
+        <p>You define a scenario (French companies hiring in the US, US companies hiring in France, a sector in one market). Hunt007 watches their careers pages, ATS boards and the news every six hours and tells you who is opening a seat, with the hiring manager and the HR owner.</p>
+        <ul>
+          <li>One lead per opportunity: company × function</li>
+          <li>A score you can read, factor by factor</li>
+          <li>Daily digest, accept / reject / snooze on the board</li>
+        </ul>
+        <div class="ask">Already running on <b>French companies hiring in the US</b>.</div>
+      </article>
+      <article class="card">
+        <div class="num">02 · CANDIDATES</div>
+        <h3>Place your #2, #3 and #4</h3>
+        <p>For a finalist you did not place, Hunt007 searches the whole market for the companies likely to want that profile: a seat open or just vacated, a move announced, a competitor of their last employer. Then the contacts and a first message.</p>
+        <ul>
+          <li>Profile read from a CV or a LinkedIn page, never stored</li>
+          <li>Each company comes with its reason, in words</li>
+          <li>Narrow to a scenario with one filter</li>
+        </ul>
+        <div class="ask">A shortlist you already paid for becomes <b>new mandates</b>.</div>
+      </article>
+      <article class="card">
+        <div class="num">03 · ROLES</div>
+        <h3>The people worth meeting for a mandate</h3>
+        <p>Give it the role, a job description or your intake notes. Hunt007 ranks your own candidates first, then people found on LinkedIn through your own session, with a reason for each and the odds they would move. Invite the client's hiring manager to say who they'd meet.</p>
+        <ul>
+          <li>Fit × openness to a move × a way in</li>
+          <li>First touch drafted, you press send</li>
+          <li>Works for a direct-hiring company too</li>
+        </ul>
+        <div class="ask">Nobody moves forward or out <b>but by your decision</b>.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="beta">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">The beta</span>
+      <h2>Ten agencies, three months, free</h2>
+      <p class="intro" style="margin-bottom:24px">Built by the team behind <a href="/" class="gold">Job007</a>, the job-search agent for candidates. Hunt007 is the same engine turned toward the agency: the companies, the candidates you met, the roles you won. We want ten agencies to use it on real mandates and tell us what is wrong.</p>
+      <ul class="list">
+        <li><span class="k">You get</span><span>One scenario of your choice, Candidates and Roles for one recruiter, the digest and the board, the Chrome extension for LinkedIn in your own session. Free until mid-March 2027.</span></li>
+        <li><span class="k">We ask</span><span>A 30-minute onboarding call, a list of companies you already work with (so we never show them to you), two or three unplaced finalists and one open mandate to start, and 15 minutes a week of feedback.</span></li>
+        <li><span class="k">Who</span><span>Headhunters and agencies placing in the US or in France, one to twenty recruiters, with at least one cross-border or sector focus.</span></li>
+        <li><span class="k">After</span><span>List price is $750 a month per scenario and $150 per recruiter. Beta agencies keep 30% off for the first year if they stay.</span></li>
+      </ul>
+    </div>
+    <div id="apply">
+      <form id="beta-form" novalidate>
+        <div class="eyebrow" style="margin-bottom:14px">Apply for the beta</div>
+        <div class="row">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="agency">Agency</label><input id="agency" name="agency" required autocomplete="organization"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" placeholder="linkedin.com/in/…"></div>
+        </div>
+        <div class="field">
+          <label>Which parts do you want to test?</label>
+          <div class="checks">
+            <label><input type="checkbox" name="parts" value="companies" checked> Companies</label>
+            <label><input type="checkbox" name="parts" value="candidates" checked> Candidates</label>
+            <label><input type="checkbox" name="parts" value="roles" checked> Roles</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="size">Recruiters at the agency</label>
+            <select id="size" name="size"><option>1</option><option>2–5</option><option>6–20</option><option>20+</option></select></div>
+          <div class="field"><label for="markets">Where do you place?</label><input id="markets" name="markets" placeholder="e.g. French companies in the US, sales roles in Paris"></div>
+        </div>
+        <div class="field"><label for="notes">Anything else (optional)</label><textarea id="notes" name="notes" placeholder="Your specialty, your ATS, a mandate you would start with…"></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Send my application</button>
+        <div class="status" id="status"></div>
+        <p class="fine" style="margin-top:10px">We reply within one business day. No newsletter, no sharing of your details.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2>What you will want to know first</h2>
+    <details><summary>Where does the data come from?</summary><p>Companies' own careers pages and ATS boards (Greenhouse, Lever, Ashby, Workday and others), press and announcements, a job-data provider for the long tail. Every lead keeps its source URL and the date it was seen. LinkedIn is read only through your own browser session, by the extension, at human pace; nothing is scraped at scale.</p></details>
+    <details><summary>Who sees my leads, candidates and decisions?</summary><p>Only your agency. Public company and posting data is shared infrastructure; your leads, scores, contacts, candidates and every accept or reject stay in your tenant. Candidate CVs and LinkedIn pages are read to build a profile and never stored.</p></details>
+    <details><summary>Does it send messages on its own?</summary><p>No. It drafts the first touch in the contact's language and you edit it; the extension types a LinkedIn note and you press Send; an email opens in your own mail app. Nothing leaves without a click from you.</p></details>
+    <details><summary>What is not there yet?</summary><p>Gmail and Outlook connection with reply detection, an agency one-pager per lead, CRM sync and Outlook support are on the list and not in the beta. If one of them is what you need most, say so in the form: it decides the order.</p></details>
+    <details><summary>Which countries?</summary><p>The engine is country-agnostic; the scenarios built so far are French companies hiring in the US, US companies hiring in France, and French luxury hiring in France. A beta agency can bring its own scenario, and we build the universe with you during onboarding.</p></details>
+    <details><summary>What happens after the beta?</summary><p>You keep your data and your board. If you stay, 30% off the list price for the first year. If you leave, we export your leads and candidates to CSV and delete the rest within 30 days.</p></details>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+<footer>
+  <div class="wrap">
+    <a href="/" class="brand" style="font-size:16px"><span class="display">Job</span><span class="mono">007</span><small>Hunt007 is a Job007 product by Sencial, New York</small></a>
+    <div style="display:flex;gap:18px">
+      <a href="mailto:contact@job007.ai">contact@job007.ai</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('beta-form');
+  var status = document.getElementById('status');
+  var API = 'https://hunt007-api-hzc57i764a-ew.a.run.app/public/beta';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (k === 'parts') { (data.parts = data.parts || []).push(v); } else { data[k] = v; } });
+    data.source = 'job007.ai/hunt';
+    if (!data.name || !data.agency || !/.+@.+\..+/.test(data.email || '')) { status.className = 'status err'; status.textContent = 'Name, agency and a valid email are needed.'; return; }
+    status.className = 'status'; status.textContent = 'Sending…';
+    var mailto = 'mailto:contact@job007.ai?subject=' + encodeURIComponent('Hunt007 beta — ' + data.agency) + '&body=' + encodeURIComponent(Object.keys(data).map(function (k) { return k + ': ' + (Array.isArray(data[k]) ? data[k].join(', ') : data[k]); }).join('\n'));
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); status.className = 'status ok'; status.textContent = 'Received. We will write to ' + data.email + ' within one business day.'; form.reset(); })
+      .catch(function () { status.className = 'status ok'; status.textContent = 'Opening your mail app with the application prefilled; press Send there.'; window.location.href = mailto; });
+    if (window.J7 && J7.track) { try { J7.track('hunt_beta_apply', { parts: (data.parts || []).join(',') }); } catch (_) {} }
+  });
+})();
+</script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
